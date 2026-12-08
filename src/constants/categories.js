@@ -4,9 +4,9 @@
 
 export const CATEGORIES = [
   { key: 'index', label: 'Selected Works', path: '/index' },
-  { key: 'event', label: 'Event', path: '/event' },
-  { key: 'table', label: 'Table', path: '/table' },
   { key: 'onset', label: 'On Set', path: '/on-set' },
+  { key: 'table', label: 'Table', path: '/table' },
+  { key: 'event', label: 'Event', path: '/event' },
 ];
 
 export const CATEGORY_KEYS = CATEGORIES.map(c => c.key);
