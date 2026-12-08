@@ -3,7 +3,7 @@
 // App.jsx and a case in Menu, if it should be nav-visible).
 
 export const CATEGORIES = [
-  { key: 'index', label: 'Index', path: '/index' },
+  { key: 'index', label: 'Selected Works', path: '/index' },
   { key: 'event', label: 'Event', path: '/event' },
   { key: 'table', label: 'Table', path: '/table' },
   { key: 'onset', label: 'On Set', path: '/on-set' },
