@@ -4,7 +4,8 @@ import './styles.css';
 
 // The site's one persistent "it's alive" detail — a small monospace
 // Budapest clock (with seconds, so it visibly ticks) paired with the
-// Instagram handle, fixed to the bottom-right corner on every page.
+// Instagram handle, grouped together inside a full-width white
+// margin along the bottom of the viewport, on every page.
 // Deliberately tiny, muted and hidden on phone (where screen space is
 // tight) — a single signature mark, not a feature.
 const formatter = new Intl.DateTimeFormat('en-GB', {
