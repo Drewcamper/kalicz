@@ -1,8 +1,10 @@
 /* A thin, continuously-scrolling strip of small frames pinned to the
    bottom of the viewport — the one deliberately "alive" flourish on
-   the homepage (inspired by the running image strip at the foot of
-   lauracsocsan.com). Everywhere else on the site stays exactly as
-   quiet as before; this is the single place that moves on its own. */
+   the homepage (inspired by the running portrait-image strip at the
+   foot of lauracsocsan.com — same ~140px/s drift speed, same small
+   fixed gap between frames). Everywhere else on the site stays
+   exactly as quiet as before; this is the single place that moves on
+   its own. */
 
 .marquee {
   position: fixed;
@@ -25,27 +27,27 @@
 
 .marquee-track {
   display: flex;
+  align-items: center;
+  /* One fixed, equal gap between every frame — including the join
+     between the two back-to-back copies below, which is what makes
+     the loop seamless: that join reads as just another gap, not a
+     jump. */
+  gap: var(--marquee-gap, 6px);
   width: max-content;
   height: 100%;
-  /* Slides exactly one copy's width to the left; because the track
-     is two identical copies back to back, the instant it finishes,
-     the second copy sits exactly where the first one started — no
-     seam, no jump. Duration scales with how many tiles are in a
-     single copy so the apparent speed (px/s) stays constant
-     regardless of how many photos exist. */
+  /* Slides exactly one copy's width (+ its trailing gap) to the
+     left; the instant it finishes, the second copy sits exactly
+     where the first one started. Duration is set inline per render
+     from the real copy width so the drift speed is always the same
+     ~140px/s regardless of how many photos are in the pool. */
   animation: marquee-scroll var(--marquee-duration, 60s) linear infinite;
-}
-
-.marquee-copy {
-  display: flex;
-  height: 100%;
 }
 
 .marquee-tile {
   height: 100%;
-  aspect-ratio: 3 / 2;
+  /* Portrait frames (taller than wide), matching the reference. */
+  aspect-ratio: var(--marquee-ratio, 2 / 3);
   flex: none;
-  margin-right: 5px;
 }
 
 .marquee-tile img {
