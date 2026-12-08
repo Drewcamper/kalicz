@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useImageContext } from '../../context';
 import { CATEGORIES } from '../../constants/categories';
+import { Clock } from './clock';
 import './styles.css';
 
 export const Menu = ({ onContactClick }) => {
@@ -13,15 +14,16 @@ export const Menu = ({ onContactClick }) => {
     });
   };
 
-  // "Index" already has its own dedicated wordmark ("Máté Kalicz" ->
-  // slideshow) / "Index" split on desktop; on phone both collapse
-  // onto "/", so the separate Index link is only shown on desktop.
+  // "Selected Works" already has its own dedicated wordmark ("Mate
+  // Kalicz" -> slideshow) / "Selected Works" split on desktop; on
+  // phone both collapse onto "/", so the separate link is only
+  // shown on desktop.
   const navCategories = CATEGORIES.filter(c => c.key !== 'index');
 
   return (
     <div className='container'>
       <Link to='/' className='word' onClick={scrollToTop}>
-        Máté Kalicz
+        Mate Kalicz
       </Link>
 
       <div className='links'>
@@ -29,7 +31,7 @@ export const Menu = ({ onContactClick }) => {
           <NavLink
             to='/index'
             className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
-            Index
+            Selected Works
           </NavLink>
         )}
 
@@ -45,6 +47,8 @@ export const Menu = ({ onContactClick }) => {
         <a onClick={onContactClick} className='link info-link'>
           Information
         </a>
+
+        {!phoneView && <Clock />}
       </div>
     </div>
   );
