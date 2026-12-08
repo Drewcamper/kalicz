@@ -1,11 +1,5 @@
 import './App.css';
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate,
-  useLocation,
-} from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 
 import { Admin } from './admin/Admin';
@@ -14,7 +8,6 @@ import { Menu } from './home/menu';
 import Contacts from './home/contacts';
 import { Slideshow } from './home/slideshow';
 import CategoryPage from './home/category/CategoryPage';
-import { ImageMarquee } from './home/marquee';
 import { Signature } from './home/signature';
 
 import { ImageProvider, useImageContext } from './context';
@@ -22,14 +15,6 @@ import { ImageProvider, useImageContext } from './context';
 const AppContent = () => {
   const [showContact, setShowContact] = useState(false);
   const { phoneView } = useImageContext();
-  const location = useLocation();
-
-  // The running filmstrip is the one place on the site that moves on
-  // its own — deliberately kept to just the homepage (desktop only;
-  // phone already shows the masonry grid at "/" instead of the
-  // slideshow), so it reads as a single signature flourish rather
-  // than a sitewide effect.
-  const showMarquee = !phoneView && location.pathname === '/';
 
   const handleContactClick = () => {
     setShowContact(prev => !prev);
@@ -79,8 +64,6 @@ const AppContent = () => {
         {/* Fallback */}
         <Route path='*' element={<Navigate to='/' replace />} />
       </Routes>
-
-      {showMarquee && <ImageMarquee />}
 
       <Signature />
 
