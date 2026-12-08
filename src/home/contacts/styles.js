@@ -29,6 +29,13 @@ export const styles = {
     height: 'auto',
     userSelect: 'none',
     pointerEvents: 'none',
+    // The source artwork is a flat colour silhouette (varying only in
+    // alpha) — brightness(0) crushes whatever that colour is down to
+    // black while keeping its alpha/antialiasing untouched, invert(1)
+    // flips black to white, and brightness(0.982) settles it exactly
+    // on #fafafa (250/255 ≈ 0.98, nudged to 0.982 so 8-bit rounding
+    // in the filter pipeline lands on 250 rather than 249).
+    filter: 'brightness(0) invert(1) brightness(0.982)',
   },
 
   // Positioning context for the two text blocks below. Padding here
