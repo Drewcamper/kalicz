@@ -14,12 +14,9 @@
   height: var(--marquee-h, 64px);
   overflow: hidden;
   z-index: 5;
-  /* Hoverable (so it can pause below), but deliberately not
-     clickable to anything — no onClick anywhere in ImageMarquee, and
-     being on top (z-index) means a click here is simply swallowed
-     rather than falling through to the slideshow underneath. */
-  pointer-events: auto;
-  cursor: default;
+  /* Purely decorative — clicks/drags fall through to the slideshow
+     underneath instead of being swallowed by the strip. */
+  pointer-events: none;
   background: linear-gradient(
     to top,
     var(--paper, #fff) 0%,
@@ -44,11 +41,6 @@
      from the real copy width so the drift speed is always the same
      ~140px/s regardless of how many photos are in the pool. */
   animation: marquee-scroll var(--marquee-duration, 60s) linear infinite;
-  /* Animates the hover-triggered gap widening below. The frozen
-     translateX (animation-play-state: paused) doesn't move, so
-     widening the gaps while paused visually spreads the already-
-     visible frames apart instead of causing any jump. */
-  transition: gap 0.25s ease;
 }
 
 .marquee-tile {
@@ -66,16 +58,6 @@
   opacity: 0.82;
   filter: grayscale(20%);
   transition: opacity 0.2s ease, filter 0.2s ease;
-}
-
-/* Hovering anywhere over the strip pauses the whole drift (a closer
-   look at whatever's currently passing by) — it only pauses, it
-   never becomes a link or a button. Spacing the frames out to 4x
-   their resting gap at the same time gives each one room to breathe
-   while you're looking. */
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-  gap: calc(var(--marquee-gap, 6px) * 4);
 }
 
 @keyframes marquee-scroll {
