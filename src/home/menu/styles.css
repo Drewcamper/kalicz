@@ -58,20 +58,3 @@
     gap: 8px 18px;
   }
 }
-
-.clock {
-  /* The nav's one "it's alive" detail — small, muted, and set off
-     with a divider so it reads as a quiet aside rather than another
-     nav item competing for attention. System monospace stack only
-     (no extra font load) to keep it feeling like a readout, not a
-     design statement. */
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--soft, #969690);
-  padding-left: 14px;
-  border-left: 1px solid var(--line, #e4e3dc);
-  cursor: default;
-  user-select: none;
-}

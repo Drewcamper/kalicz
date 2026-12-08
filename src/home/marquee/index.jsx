@@ -9,9 +9,13 @@ import './styles.css';
 const MIN_TILES = 24;
 // Portrait frame ratio (width / height) and the strip's height —
 // matches the reference's proportions at a scale that fits a quiet
-// footer strip.
+// footer strip. 88px (up from an initial 64px) is the ceiling that
+// still keeps the slideshow's own height loss under the requested
+// 20% on realistic desktop windows: at a 700px-tall viewport (already
+// a short one — --nav-h is 29px), 88 / (700 - 29) ≈ 13%; even at a
+// quite short 560px window it's still only ≈ 17%.
 const TILE_RATIO = 2 / 3;
-const MARQUEE_HEIGHT = 64;
+const MARQUEE_HEIGHT = 88;
 const GAP = 6;
 // Drift speed in px/s, measured directly off lauracsocsan.com's own
 // running strip (its container travels a fixed distance on a linear

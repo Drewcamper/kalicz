@@ -15,6 +15,7 @@ import Contacts from './home/contacts';
 import { Slideshow } from './home/slideshow';
 import CategoryPage from './home/category/CategoryPage';
 import { ImageMarquee } from './home/marquee';
+import { Signature } from './home/signature';
 
 import { ImageProvider, useImageContext } from './context';
 
@@ -80,6 +81,8 @@ const AppContent = () => {
       </Routes>
 
       {showMarquee && <ImageMarquee />}
+
+      <Signature />
 
       {showContact && <Contacts handleContactClick={handleContactClick} />}
     </>

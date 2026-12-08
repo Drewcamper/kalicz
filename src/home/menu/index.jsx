@@ -1,7 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useImageContext } from '../../context';
 import { CATEGORIES } from '../../constants/categories';
-import { Clock } from './clock';
 import './styles.css';
 
 export const Menu = ({ onContactClick }) => {
@@ -47,8 +46,6 @@ export const Menu = ({ onContactClick }) => {
         <a onClick={onContactClick} className='link info-link'>
           Information
         </a>
-
-        {!phoneView && <Clock />}
       </div>
     </div>
   );

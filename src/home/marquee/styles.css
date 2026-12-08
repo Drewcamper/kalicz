@@ -14,9 +14,12 @@
   height: var(--marquee-h, 64px);
   overflow: hidden;
   z-index: 5;
-  /* Purely decorative — clicks/drags fall through to the slideshow
-     underneath instead of being swallowed by the strip. */
-  pointer-events: none;
+  /* Hoverable (so it can pause below), but deliberately not
+     clickable to anything — no onClick anywhere in ImageMarquee, and
+     being on top (z-index) means a click here is simply swallowed
+     rather than falling through to the slideshow underneath. */
+  pointer-events: auto;
+  cursor: default;
   background: linear-gradient(
     to top,
     var(--paper, #fff) 0%,
@@ -58,6 +61,13 @@
   opacity: 0.82;
   filter: grayscale(20%);
   transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+/* Hovering anywhere over the strip pauses the whole drift (a closer
+   look at whatever's currently passing by) — it only pauses, it
+   never becomes a link or a button. */
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 @keyframes marquee-scroll {

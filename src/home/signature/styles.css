@@ -1,0 +1,36 @@
+.signature {
+  position: fixed;
+  right: 14px;
+  bottom: 12px;
+  z-index: 20; /* above the homepage filmstrip (z-index: 5) */
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 3px 7px;
+  /* A small frosted chip so the text stays legible whether it's
+     sitting over the filmstrip's photos or plain white elsewhere. */
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(3px);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.signature-ig {
+  color: var(--soft, #969690);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.signature-ig:hover {
+  color: var(--ink, #0a0a0a);
+}
+
+.signature-clock {
+  color: var(--soft, #969690);
+  font-variant-numeric: tabular-nums;
+  padding-left: 10px;
+  border-left: 1px solid var(--line, #e4e3dc);
+  cursor: default;
+  user-select: none;
+}
