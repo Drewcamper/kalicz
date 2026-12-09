@@ -1,0 +1,25 @@
+/* The Information overlay is always mounted (App.jsx renders it
+   unconditionally) so it can transition in AND out, not just appear
+   and vanish. It starts fully hidden and non-interactive; opening it
+   fades/scales the star+text in while App.jsx's .app-backdrop blurs
+   the page behind it — the pairing is the point (see App.css). */
+
+.info-scrim {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-scrim--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.info-star-wrap {
+  transform: scale(0.92);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-scrim--visible .info-star-wrap {
+  transform: scale(1);
+}

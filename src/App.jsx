@@ -22,55 +22,59 @@ const AppContent = () => {
 
   return (
     <>
-      <Menu onContactClick={handleContactClick} />
+      <div className={`app-backdrop${showContact ? ' app-backdrop--blurred' : ''}`}>
+        <Menu onContactClick={handleContactClick} />
 
-      <Routes>
-        {/* Base route */}
-        <Route path='/' element={phoneView ? <IndexPage /> : <Slideshow />} />
+        <Routes>
+          {/* Base route */}
+          <Route path='/' element={phoneView ? <IndexPage /> : <Slideshow />} />
 
-        {/* Selected Works route: desktop only. Was '/index' — renamed
-            (Dec 2026) to match the page's actual name; the old path is
-            intentionally NOT redirected, so it now falls through to
-            the catch-all below. */}
-        <Route
-          path='/selected-works'
-          element={phoneView ? <Navigate to='/' replace /> : <IndexPage />}
-        />
+          {/* Selected Works route: desktop only. Was '/index' — renamed
+              (Dec 2026) to match the page's actual name; the old path is
+              intentionally NOT redirected, so it now falls through to
+              the catch-all below. */}
+          <Route
+            path='/selected-works'
+            element={phoneView ? <Navigate to='/' replace /> : <IndexPage />}
+          />
 
-        {/* Category routes: Event / Table / On Set. Each CategoryPage
-            gets a `key` matching its category — without it, React
-            Router reuses the very same CategoryPage instance when you
-            click from one of these to another (they're the same
-            component type in the same spot in the tree), so its
-            internal state doesn't reset: the lazy-loaded full-res
-            images stay cached under their slot numbers (1, 2, 3…),
-            which every category restarts from, so the grid kept
-            showing the previous category's actual photos where the
-            slot numbers matched. The key forces a clean remount on
-            every switch. */}
-        <Route
-          path='/event'
-          element={<CategoryPage key='event' category='event' eyebrow='02' />}
-        />
-        <Route
-          path='/table'
-          element={<CategoryPage key='table' category='table' eyebrow='03' />}
-        />
-        <Route
-          path='/on-set'
-          element={<CategoryPage key='onset' category='onset' eyebrow='04' />}
-        />
+          {/* Category routes: Event / Table / On Set. Each CategoryPage
+              gets a `key` matching its category — without it, React
+              Router reuses the very same CategoryPage instance when you
+              click from one of these to another (they're the same
+              component type in the same spot in the tree), so its
+              internal state doesn't reset: the lazy-loaded full-res
+              images stay cached under their slot numbers (1, 2, 3…),
+              which every category restarts from, so the grid kept
+              showing the previous category's actual photos where the
+              slot numbers matched. The key forces a clean remount on
+              every switch. */}
+          <Route
+            path='/event'
+            element={<CategoryPage key='event' category='event' eyebrow='02' />}
+          />
+          <Route
+            path='/table'
+            element={<CategoryPage key='table' category='table' eyebrow='03' />}
+          />
+          <Route
+            path='/on-set'
+            element={<CategoryPage key='onset' category='onset' eyebrow='04' />}
+          />
 
-        {/* Admin route */}
-        <Route path='/admin' element={<Admin />} />
+          {/* Admin route */}
+          <Route path='/admin' element={<Admin />} />
 
-        {/* Fallback */}
-        <Route path='*' element={<Navigate to='/' replace />} />
-      </Routes>
+          {/* Fallback */}
+          <Route path='*' element={<Navigate to='/' replace />} />
+        </Routes>
 
-      <Signature />
+        <Signature />
+      </div>
 
-      {showContact && <Contacts handleContactClick={handleContactClick} />}
+      {/* Always mounted (not just while open) so it can transition both
+          in AND out — see Contacts' own transition.css. */}
+      <Contacts visible={showContact} handleContactClick={handleContactClick} />
     </>
   );
 };

@@ -24,6 +24,12 @@ export const styles = {
   },
 
   starImg: {
+    // Positioned (not just in-flow) so it reliably stacks above
+    // starHalo below regardless of DOM order — a positioned box always
+    // paints over a static one. Still sizes the wrap normally since
+    // `relative` never leaves the flow.
+    position: 'relative',
+    zIndex: 1,
     display: 'block',
     width: '100%',
     height: 'auto',
@@ -38,13 +44,38 @@ export const styles = {
     filter: 'brightness(0) invert(1) brightness(0.982)',
   },
 
+  // A larger, heavily blurred copy of the exact same artwork, pinned
+  // behind the sharp star (same box via inset:0, since starWrap's
+  // height comes from the in-flow starImg above). Scaling it up before
+  // blurring lets the glow bleed out past the star's own edges instead
+  // of just softening them in place. Fades in/out together with the
+  // rest of the overlay (transition.css) rather than having motion of
+  // its own.
+  starHalo: {
+    position: 'absolute',
+    inset: 0,
+    zIndex: 0,
+    width: '100%',
+    height: '100%',
+    userSelect: 'none',
+    pointerEvents: 'none',
+    transform: 'scale(1.12)',
+    opacity: 0.55,
+    filter: 'brightness(0) invert(1) brightness(0.982) blur(44px)',
+  },
+
   // Positioning context for the two text blocks below. Padding here
   // would NOT inset absolutely-positioned children (they size against
   // the padding box, which equals the border box with no border set —
   // padding only insets in-flow children), so the side margin is set
   // directly on introduction/refers below instead.
+  // zIndex explicit and higher than starImg's — without it this sits
+  // at the same default stacking level as starHalo (zIndex: 0), while
+  // starImg's zIndex: 1 would then paint the opaque star glyph OVER
+  // the text, hiding it completely.
   starText: {
     position: 'absolute',
+    zIndex: 2,
     inset: 0,
   },
 
