@@ -123,12 +123,16 @@ export const Slideshow = ({
     };
   }, [images]);
 
-  // Pool: current image + 1 behind (buffer) + 3 ahead in direction of travel.
+  // Pool: current image + 1 behind (buffer) + 1 ahead in direction of travel.
   // Non-current ones are hidden with opacity:0 so their <img> tags
   // load images without being visible. When navigating, the
   // already-mounted component (same React key) becomes visible
   // instantly — zero re-fetching.
-  const PREFETCH_AHEAD = 3;
+  // Kept small (vs. prefetching many slides ahead) because each pool
+  // slot eagerly fetches a full-resolution "original" image, which can
+  // be several MB and 1-4s to load — a big pool multiplies that cost
+  // on every page that embeds a slideshow.
+  const PREFETCH_AHEAD = 1;
   const len = images.length;
   const poolIndices = [];
   if (len > 0) {
@@ -138,7 +142,7 @@ export const Slideshow = ({
     poolIndices.push(wrap(currentIndex + (isForward ? -1 : 1)));
     // Current
     poolIndices.push(currentIndex);
-    // 3 ahead in travel direction
+    // 1 ahead in travel direction
     for (let i = 1; i <= PREFETCH_AHEAD; i++) {
       const idx = wrap(currentIndex + (isForward ? i : -i));
       if (!poolIndices.includes(idx)) poolIndices.push(idx);
