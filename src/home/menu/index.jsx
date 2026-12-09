@@ -28,7 +28,7 @@ export const Menu = ({ onContactClick }) => {
       <div className='links'>
         {!phoneView && (
           <NavLink
-            to='/index'
+            to='/selected-works'
             className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
             Selected Works
           </NavLink>

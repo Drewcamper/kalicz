@@ -28,9 +28,12 @@ const AppContent = () => {
         {/* Base route */}
         <Route path='/' element={phoneView ? <IndexPage /> : <Slideshow />} />
 
-        {/* Index route: desktop only */}
+        {/* Selected Works route: desktop only. Was '/index' — renamed
+            (Dec 2026) to match the page's actual name; the old path is
+            intentionally NOT redirected, so it now falls through to
+            the catch-all below. */}
         <Route
-          path='/index'
+          path='/selected-works'
           element={phoneView ? <Navigate to='/' replace /> : <IndexPage />}
         />
 

@@ -9,8 +9,8 @@ import { styles } from './styles';
 // scoped to one category — e.g. from CategoryPage, which also listens
 // via `onIndexChange` to show its own "n / total" counter in its
 // section head. Left unset, it behaves exactly as before: the
-// site-wide "/" slideshow over the default ("index") image pool from
-// context.
+// site-wide "/" slideshow over the default ("selected-works") image
+// pool from context.
 export const Slideshow = ({
   images: imagesProp,
   getOriginalForOrder: getOriginalForOrderProp,
