@@ -13,9 +13,12 @@ export const styles = {
   },
   // Used when the slideshow is embedded inside a category page
   // (Event / Table / On Set) instead of owning the full viewport.
+  // Keeps the same inset as the homepage's own slideshow (`padding`
+  // below, inherited from `container`) so a photo renders at the
+  // same on-screen size on both — without this, the embedded one
+  // filled its box edge-to-edge and looked noticeably bigger.
   embeddedContainer: {
     height: '100%',
-    padding: '0',
   },
   image: {},
 };

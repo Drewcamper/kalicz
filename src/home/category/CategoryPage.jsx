@@ -123,6 +123,20 @@ function CategoryPage({ category, eyebrow }) {
             embedded
             onIndexChange={(index, total) => setSlidePos({ index, total })}
           />
+
+          {/* Explicit call to action (as opposed to the quiet
+              scroll-hint below) — jumps straight to the thumbnail
+              grid with a smooth scroll instead of making the visitor
+              scroll past the whole slideshow themselves. */}
+          <button
+            type='button'
+            className='category-index-btn'
+            onClick={() =>
+              gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }>
+            Index
+          </button>
+
           {/* Quiet hint that the grid is one scroll away — the
               slideshow deliberately fills the whole first screen, so
               without this nothing on screen suggests there's more
