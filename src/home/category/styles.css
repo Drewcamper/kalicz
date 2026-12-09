@@ -65,6 +65,35 @@
   position: relative;
 }
 
+/* Explicit "jump to the grid" action, sitting in the slideshow's
+   bottom-left corner. A deliberate one-off: solid blue (the site is
+   otherwise strictly neutral) behind a blur, so it reads as a
+   floating glass tab over whichever photo is showing rather than
+   part of the page underneath — sharp corners, like every other
+   rectangle on the site. */
+.category-index-btn {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  z-index: 5;
+  border: none;
+  border-radius: 0;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(30, 86, 230, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.category-index-btn:hover {
+  background: rgba(30, 86, 230, 0.8);
+}
+
 /* Quiet "there's more below" cue while the slideshow fills the first
    screen — small and low-contrast on purpose, a hint rather than a
    call to action. */
