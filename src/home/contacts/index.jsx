@@ -29,13 +29,11 @@ function Contacts({ handleContactClick, visible }) {
         <img src={infoStar} alt='' className='info-star-img' style={styles.starImg} />
 
         <div className='info-star-text' style={styles.starText}>
-          {/* Each sentence pinned to its own line (not relying on the
-              container's width to wrap it there), with a small explicit
-              gap between them — same flex-column pattern as .refers
-              below. */}
+          {/* Shortened to one line (was two sentences) — shorter copy
+              reads cleaner at this size and leaves more of the star's
+              own shape visible between this and refers below. */}
           <div style={styles.introduction} className='introduction'>
-            <span>Máté Kalicz is a photographer based in Budapest, Hungary.</span>
-            <span>He combines applied work with a personal approach.</span>
+            <span>Photographer based in Budapest, Hungary.</span>
           </div>
 
           <div style={styles.refers} className='refers'>
