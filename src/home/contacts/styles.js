@@ -60,10 +60,10 @@ export const styles = {
     userSelect: 'none',
     pointerEvents: 'none',
     transform: 'scale(1.12)',
-    // Dialed down from 0.55 — any higher and the halo started to
-    // compete with the star's own sharp silhouette instead of just
-    // glowing behind it.
-    opacity: 0.4,
+    // Dialed down twice now (0.55 -> 0.4 -> this) — kept needing to
+    // recede further for the star's own sharp silhouette to read
+    // clearly through it rather than competing with it.
+    opacity: 0.28,
     filter: 'brightness(0) invert(1) brightness(0.982) blur(44px)',
   },
 
@@ -110,10 +110,11 @@ export const styles = {
     // vw term stays well under the floor at any real phone width).
     fontSize: 'clamp(8.5px, 1.2vw, 14px)',
     lineHeight: 1.25,
-    // Softer than --ink (the site's usual body-text colour) so the
-    // text reads as part of the star rather than stark text sitting
-    // on top of it.
+    // --soft (not --ink) plus a further opacity cut so the text
+    // reads as part of the star rather than stark text sitting on
+    // top of it.
     color: 'var(--soft)',
+    opacity: 0.7,
   },
 
   // Centered at 61.5% of the star's height — measured from the
@@ -139,5 +140,6 @@ export const styles = {
     lineHeight: 1.3,
     // Same softened tone as introduction above.
     color: 'var(--soft)',
+    opacity: 0.7,
   },
 };
