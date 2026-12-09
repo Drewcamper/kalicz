@@ -4,11 +4,11 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 26px;
-  /* Tightened (was 7px) per feedback — the gap between this bar's
-     text and its own hairline felt loose; shrinks together with
-     category-page's top padding and section-head's padding below
-     for one consistent, symmetric rhythm top-to-bottom. */
-  padding: 3px var(--m, 20px);
+  /* Briefly tightened to 3px alongside section-head's own padding
+     below, then reverted back to this original value on feedback —
+     the top bar read better with its original looser gap; the
+     section-head row below it keeps its own tightened padding. */
+  padding: 7px var(--m, 20px);
   /* Stays pinned to the top of the viewport on scrollable pages
      (Selected Works / Event / Table / On Set) instead of scrolling
      away with the rest of the content. `sticky` (not `fixed`) so it
