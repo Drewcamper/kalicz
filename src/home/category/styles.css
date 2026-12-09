@@ -59,12 +59,11 @@
   /* Fill exactly what's left of the first screen below the Menu bar
      and the section head, so opening an Event/Table/On Set page
      shows only the slideshow — the grid stays fully below the fold
-     until the visitor actually scrolls down. 99px = section-head's
-     own height + its margin-bottom (24px) + the category-page's top
-     padding (7px) + this element's own margin-bottom (40px); --nav-h
-     is the Menu bar above it. Re-measure and update this number if
-     any of those spacings change again. */
-  height: calc(100dvh - var(--nav-h, 29px) - 99px);
+     until the visitor actually scrolls down. --slideshow-chrome (see
+     index.css) is category-page's top padding + section-head's own
+     height and margin-bottom + this element's own margin-bottom;
+     --nav-h is the Menu bar above it. */
+  height: calc(100dvh - var(--nav-h, 22px) - var(--slideshow-chrome, 75px));
   min-height: 320px;
   margin-bottom: 40px;
   position: relative;
