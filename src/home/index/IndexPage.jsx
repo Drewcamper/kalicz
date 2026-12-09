@@ -89,28 +89,6 @@ function IndexPage() {
   );
 
   /* ------------------------------------------------------------------ */
-  /* PHONE VIEW: LOAD ALL ORIGINALS                                     */
-  /* ------------------------------------------------------------------ */
-
-  useEffect(() => {
-    if (!phoneView || !visibleImages.length) return;
-
-    const urls = {};
-    for (const image of visibleImages) {
-      if (!originalUrls[image.order]) {
-        const original = getOriginalForOrder(image.order);
-        if (original?.url) {
-          urls[image.order] = original.url;
-        }
-      }
-    }
-
-    if (Object.keys(urls).length > 0) {
-      setOriginalUrls(prev => ({ ...prev, ...urls }));
-    }
-  }, [phoneView, visibleImages, getOriginalForOrder]);
-
-  /* ------------------------------------------------------------------ */
   /* INFINITE SCROLL                                                     */
   /* ------------------------------------------------------------------ */
 
@@ -137,11 +115,20 @@ function IndexPage() {
   }, [images, visibleImages.length, phoneView]);
 
   /* ------------------------------------------------------------------ */
-  /* ANIMATION OBSERVER                                                  */
+  /* ANIMATION / VISIBILITY OBSERVER                                     */
+  /* On phone, this is the ONLY thing that triggers an original (full-  */
+  /* res) image fetch — it used to also run eagerly for every visible   */
+  /* image as soon as the page mounted (a separate effect, now removed),*/
+  /* which is why phone loaded dozens of full-size photos at once. Now  */
+  /* phone shares desktop's IntersectionObserver gate (100px look-ahead)*/
+  /* so an original only loads once its thumbnail is actually about to  */
+  /* scroll into view. The rise/fade animation callbacks are desktop-   */
+  /* only in effect (phone's markup never reads `animatedIds`), so      */
+  /* wiring them up here for phone too is harmless.                    */
   /* ------------------------------------------------------------------ */
 
   useEffect(() => {
-    if (phoneView || !visibleImages.length) {
+    if (!visibleImages.length) {
       animationObserverRef.current?.disconnect();
       animationObserverRef.current = null;
       return;
@@ -151,21 +138,17 @@ function IndexPage() {
       animationObserverRef.current = new AnimationObserver();
     }
 
-    const items = document.querySelectorAll('.masonry-item[data-image-id]');
+    const items = document.querySelectorAll(
+      '.masonry-item[data-image-id], .phoneView-image-item[data-image-id]',
+    );
     items.forEach(item =>
       animationObserverRef.current.observe(item, {
         onEnter: handleAnimateEnter,
         onExit: handleAnimateExit,
-        onVisible: handleImageVisible, // NEW: Lazy-load original when visible
+        onVisible: handleImageVisible, // Lazy-load original when visible
       }),
     );
-  }, [
-    visibleImages,
-    phoneView,
-    handleAnimateEnter,
-    handleAnimateExit,
-    handleImageVisible,
-  ]);
+  }, [visibleImages, handleAnimateEnter, handleAnimateExit, handleImageVisible]);
 
   /* ------------------------------------------------------------------ */
   /* CLEANUP                                                            */
@@ -188,6 +171,8 @@ function IndexPage() {
         visibleImages.map(image => (
           <div
             key={`${image.id}-loader`}
+            data-image-id={`${image.id}`}
+            data-image-order={image.order}
             className='phoneView-image-item'
             onClick={() => setPreviewImage(image)}>
             <ImageComponent image={image} originalUrl={originalUrls[image.order]} />
