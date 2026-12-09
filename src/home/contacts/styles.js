@@ -60,11 +60,11 @@ export const styles = {
     userSelect: 'none',
     pointerEvents: 'none',
     transform: 'scale(1.12)',
-    // Dialed down three times now (0.55 -> 0.4 -> 0.28 -> this) —
-    // kept needing to recede further for the star's own sharp
-    // silhouette to read clearly through it rather than competing
-    // with it.
-    opacity: 0.18,
+    // Dialed down four times now (0.55 -> 0.4 -> 0.28 -> 0.18 ->
+    // this) — the halo was still reading as one blurred mass together
+    // with the page-wide backdrop blur behind it, instead of the
+    // star's own sharp silhouette standing out against that blur.
+    opacity: 0.1,
     filter: 'brightness(0) invert(1) brightness(0.982) blur(44px)',
   },
 
@@ -109,11 +109,11 @@ export const styles = {
     // opacity is doing the "delicate" work below.
     fontSize: 'clamp(9.5px, 1.35vw, 16px)',
     lineHeight: 1.25,
-    // --soft (not --ink) plus a further opacity cut — dialed down
-    // again (was 0.7) — so it recedes further into the star rather
-    // than standing out from it.
+    // --soft, plus a mild opacity cut — brought back up from 0.55
+    // (that read as too faint/hard to make out) while still shy of
+    // fully opaque.
     color: 'var(--soft)',
-    opacity: 0.55,
+    opacity: 0.85,
   },
 
   // Centered at 61.5% of the star's height — measured from the
@@ -139,6 +139,6 @@ export const styles = {
     lineHeight: 1.3,
     // Same softened tone as introduction above.
     color: 'var(--soft)',
-    opacity: 0.55,
+    opacity: 0.85,
   },
 };
