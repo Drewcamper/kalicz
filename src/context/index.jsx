@@ -122,9 +122,10 @@ export const ImageProvider = ({ children }) => {
   const getLoaderFor = (category, order) =>
     loaderLookupByCategory[category || DEFAULT_CATEGORY]?.[order] || null;
 
-  // Backward-compatible single-category ("index") helpers — every
-  // existing caller (Slideshow at "/", IndexPage at "/index", the
-  // admin's DisplayImage default) keeps working unchanged.
+  // Backward-compatible single-category ("selected-works") helpers —
+  // every existing caller (Slideshow at "/", IndexPage at
+  // "/selected-works", the admin's DisplayImage default) keeps
+  // working unchanged.
   const getOriginalForOrder = order => getOriginalFor(DEFAULT_CATEGORY, order);
   const getLoaderForOrder = order => getLoaderFor(DEFAULT_CATEGORY, order);
 
@@ -169,9 +170,9 @@ export const ImageProvider = ({ children }) => {
   return (
     <ImageContext.Provider
       value={{
-        // Legacy flat surface — defaults to the "index" category, so
-        // every pre-existing consumer (Slideshow "/", IndexPage
-        // "/index") needs zero changes.
+        // Legacy flat surface — defaults to the "selected-works"
+        // category, so every pre-existing consumer (Slideshow "/",
+        // IndexPage "/selected-works") needs zero changes.
         images: loaderImagesByCategory[DEFAULT_CATEGORY] || [],
         setImages: updater => setLoaderImagesForCategory(DEFAULT_CATEGORY, updater),
         originalImages: originalImagesByCategory[DEFAULT_CATEGORY] || [],
