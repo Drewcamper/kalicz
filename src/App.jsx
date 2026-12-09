@@ -48,10 +48,17 @@ const AppContent = () => {
               which every category restarts from, so the grid kept
               showing the previous category's actual photos where the
               slot numbers matched. The key forces a clean remount on
-              every switch. */}
+              every switch.
+
+              eyebrow numbers match the Menu bar's actual left-to-right
+              nav order (Selected Works, On Set, Table, Event) — 01 is
+              implicitly Selected Works (IndexPage, no eyebrow of its
+              own), so On Set=02, Table=03, Event=04. These two were
+              swapped before (Event='02', On Set='04'), left over from
+              before the nav was reordered. */}
           <Route
             path='/event'
-            element={<CategoryPage key='event' category='event' eyebrow='02' />}
+            element={<CategoryPage key='event' category='event' eyebrow='04' />}
           />
           <Route
             path='/table'
@@ -59,7 +66,7 @@ const AppContent = () => {
           />
           <Route
             path='/on-set'
-            element={<CategoryPage key='onset' category='onset' eyebrow='04' />}
+            element={<CategoryPage key='onset' category='onset' eyebrow='02' />}
           />
 
           {/* Admin route */}
