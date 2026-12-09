@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useImageContext } from '../../context';
 import './styles.css';
+
+// Category pages (Event / Table / On Set) are the only ones with a
+// grid below their slideshow — showing the "Index" jump-link only
+// there, and querying '.category-grid' directly (rather than wiring
+// a ref/callback down from whichever CategoryPage happens to be
+// mounted) keeps this component decoupled from them entirely.
+const CATEGORY_PATHS = ['/event', '/table', '/on-set'];
 
 // The site's one persistent "it's alive" detail — a small monospace
 // clock (with seconds, so it visibly ticks) paired with the
@@ -42,6 +50,7 @@ const getLocalTime = () => formatter.format(new Date());
 
 export const Signature = () => {
   const { phoneView } = useImageContext();
+  const routerLocation = useLocation();
   const [time, setTime] = useState(getLocalTime);
 
   useEffect(() => {
@@ -51,8 +60,27 @@ export const Signature = () => {
 
   if (phoneView) return null;
 
+  const showIndexLink = CATEGORY_PATHS.includes(routerLocation.pathname);
+
+  const scrollToGrid = () => {
+    document
+      .querySelector('.category-grid')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className='signature'>
+      {/* Faint, centered — same type as the ig handle/clock either
+          side of it, just upper-cased — so it reads as part of this
+          one signature mark rather than a separate UI control. Only
+          shown on Event/Table/On Set, the only pages where there's
+          actually a grid below the slideshow to jump to. */}
+      {showIndexLink && (
+        <button type='button' className='signature-index' onClick={scrollToGrid}>
+          Index
+        </button>
+      )}
+
       <a
         href='https://www.instagram.com/matekalicz'
         target='_blank'

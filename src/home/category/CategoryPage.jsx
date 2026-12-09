@@ -124,18 +124,11 @@ function CategoryPage({ category, eyebrow }) {
             onIndexChange={(index, total) => setSlidePos({ index, total })}
           />
 
-          {/* Explicit call to action (as opposed to the quiet
-              scroll-hint below) — jumps straight to the thumbnail
-              grid with a smooth scroll instead of making the visitor
-              scroll past the whole slideshow themselves. */}
-          <button
-            type='button'
-            className='category-index-btn'
-            onClick={() =>
-              gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-            }>
-            Index
-          </button>
+          {/* The "jump to the grid" action itself now lives in the
+              Signature bar (a faint, centered "Index" word next to
+              the clock) — see home/signature. It targets this page's
+              '.category-grid' by class rather than this component
+              passing a ref down to it. */}
 
           {/* Quiet hint that the grid is one scroll away — the
               slideshow deliberately fills the whole first screen, so

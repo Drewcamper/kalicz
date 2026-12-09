@@ -30,6 +30,37 @@
   color: var(--ink, #0a0a0a);
 }
 
+/* Absolutely positioned (out of the flex row entirely) and centered
+   across the full bar, independent of however much space the ig
+   handle/clock take up on the right. Deliberately bare — no
+   background, border or box — inheriting .signature's own
+   font-family/size/letter-spacing so it reads as the same signature
+   mark, just a third, fainter word in it. */
+.signature-index {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  color: var(--soft, #969690);
+  opacity: 0.6;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease;
+}
+
+.signature-index:hover {
+  opacity: 1;
+  color: var(--ink, #0a0a0a);
+}
+
 .signature-clock {
   color: var(--soft, #969690);
   font-variant-numeric: tabular-nums;
