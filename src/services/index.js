@@ -138,9 +138,10 @@ export const fetchCollectionByOrder = async (order, isLoader, category = DEFAULT
 // One-time, idempotent migration: any document written before
 // categories existed has no `category` field. Firestore's `==` queries
 // never match a missing field, so fetchCollectionByOrder would silently
-// fail to pair up legacy images unless every doc explicitly carries
-// category: 'index'. Safe to call on every admin session — it's a
-// no-op once everything has been migrated.
+// fail to pair up legacy images unless every doc explicitly carries a
+// category (DEFAULT_CATEGORY — 'selected-works'). Safe to call on
+// every admin session — it's a no-op once everything has been
+// migrated.
 export const migrateLegacyCategory = async () => {
   const [originals, loaders] = await Promise.all([
     fetchCollection(false),
