@@ -29,7 +29,10 @@ const imageReducer = (file, { maxDimension = 800, quality = 0.7 } = {}) => {
                 reject(new Error('Canvas is empty or toBlob failed'));
               }
             },
-            'image',
+            // 'image/jpeg', not 'image' — an invalid MIME type here makes
+            // toBlob silently fall back to lossless PNG, ignoring `quality`
+            // entirely and producing a much larger file than intended.
+            'image/jpeg',
             quality,
           );
         } catch (err) {
@@ -69,12 +72,23 @@ export const handleUpload = async ({
   const baseName = file.name.replace(/\.[^/.]+$/, '');
   const extension = file.name.split('.').pop();
 
+  // Downscale/compress the "original" tier too — it's still the full
+  // detail view (2400px is plenty for any on-site display, including a
+  // maximized slideshow), just not the raw, unprocessed camera file.
+  // Without this, every upload sat in Storage (and got fetched by
+  // every viewer) at whatever size the camera produced it, often
+  // several MB and far larger than anything the site ever displays.
+  const originalBlob = await imageReducer(file, { maxDimension: 2400, quality: 0.85 });
+
   // Namespaced per category so the same filename can exist in two
   // different sections (e.g. "01.jpg" in both Event and Table)
   // without one upload silently overwriting the other in Storage.
   const originalPath = `images/original/${category}/${baseName}.${extension}`;
   const originalRef = ref(storage, originalPath);
-  const originalUploadTask = uploadBytesResumable(originalRef, file);
+  const originalUploadTask = uploadBytesResumable(originalRef, originalBlob, {
+    contentType: 'image/jpeg',
+    cacheControl: 'public, max-age=31536000',
+  });
 
   // Track progress
   originalUploadTask.on('state_changed', snapshot => {
