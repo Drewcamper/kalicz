@@ -25,25 +25,25 @@
   /* Rendered height of the top Menu bar (padding + text + its
      border-bottom), now that it sits in normal document flow instead
      of floating fixed — used to reserve exactly that much space
-     above the home slideshow and category pages. Menu's own padding
-     was tightened from 7px to 3px (see menu/styles.css) — 29px was
-     sized for the old padding; re-measured against the live page at
-     22px for the new one. */
-  --nav-h: 22px;
+     above the home slideshow and category pages. Menu's padding was
+     briefly tightened then reverted back to its original 7px (see
+     menu/styles.css) — re-measured against the live page at 30px. */
+  --nav-h: 30px;
 
   /* Combined height of everything a category page (Event / Table /
      On Set) stacks between the Menu bar and its embedded slideshow,
      plus the gap the slideshow itself leaves below before the grid
      (category-page's top padding + section-head's own height and
      margin-bottom + category-slideshow's margin-bottom) — re-measured
-     against the live page after tightening that spacing. The home
-     page's slideshow (no section-head of its own) subtracts this same
-     amount too, purely to match the category pages' image size —
-     otherwise, with no section-head eating into its height, the same
-     photo rendered visibly larger on the home page than on Event /
-     Table / On Set. Re-measure and update if any of those spacings
-     change again. */
-  --slideshow-chrome: 75px;
+     against the live page (category-page's own top padding reverted
+     back to 7px; section-head's tightened padding/margin stayed as
+     is). The home page's slideshow (no section-head of its own)
+     subtracts this same amount too, purely to match the category
+     pages' image size — otherwise, with no section-head eating into
+     its height, the same photo rendered visibly larger on the home
+     page than on Event / Table / On Set. Re-measure and update if any
+     of those spacings change again. */
+  --slideshow-chrome: 79px;
 }
 
 /* Paths fixed to match the files actually shipped under public/fonts
