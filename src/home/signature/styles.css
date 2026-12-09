@@ -34,8 +34,10 @@
    across the full bar, independent of however much space the ig
    handle/clock take up on the right. Deliberately bare — no
    background, border or box — inheriting .signature's own
-   font-family/size/letter-spacing so it reads as the same signature
-   mark, just a third, fainter word in it. */
+   font-family/size so it reads as the same signature mark, just a
+   third, fainter word in it. Tracked out a bit more than the rest of
+   the bar (0.14em vs. the bar's own 0.02em) — a small all-caps word
+   on its own reads better with some extra air between the letters. */
 .signature-index {
   position: absolute;
   left: 50%;
@@ -46,7 +48,7 @@
   border: none;
   background: none;
   font: inherit;
-  letter-spacing: inherit;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--soft, #969690);
   opacity: 0.6;
