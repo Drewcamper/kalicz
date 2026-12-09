@@ -60,10 +60,11 @@ export const styles = {
     userSelect: 'none',
     pointerEvents: 'none',
     transform: 'scale(1.12)',
-    // Dialed down twice now (0.55 -> 0.4 -> this) — kept needing to
-    // recede further for the star's own sharp silhouette to read
-    // clearly through it rather than competing with it.
-    opacity: 0.28,
+    // Dialed down three times now (0.55 -> 0.4 -> 0.28 -> this) —
+    // kept needing to recede further for the star's own sharp
+    // silhouette to read clearly through it rather than competing
+    // with it.
+    opacity: 0.18,
     filter: 'brightness(0) invert(1) brightness(0.982) blur(44px)',
   },
 
@@ -102,19 +103,17 @@ export const styles = {
     textAlign: 'center',
     fontFamily: "'helvetica-light', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     fontWeight: 100,
-    // Fluid, tied to the same 89.96vw the star itself scales with (14px
-    // at the star's 900px cap). An 8.5px floor — down from an earlier
-    // 10px, which still read a bit large/cramped against the star's
-    // narrower phone width — keeps it legible but more delicate on
-    // phones, where the floor is what actually governs the size (the
-    // vw term stays well under the floor at any real phone width).
-    fontSize: 'clamp(8.5px, 1.2vw, 14px)',
+    // Fluid, tied to the same 89.96vw the star itself scales with.
+    // Sized up a notch (was clamp(8.5px, 1.2vw, 14px)) per feedback —
+    // bigger reads more deliberate than small-and-faint, now that
+    // opacity is doing the "delicate" work below.
+    fontSize: 'clamp(9.5px, 1.35vw, 16px)',
     lineHeight: 1.25,
-    // --soft (not --ink) plus a further opacity cut so the text
-    // reads as part of the star rather than stark text sitting on
-    // top of it.
+    // --soft (not --ink) plus a further opacity cut — dialed down
+    // again (was 0.7) — so it recedes further into the star rather
+    // than standing out from it.
     color: 'var(--soft)',
-    opacity: 0.7,
+    opacity: 0.55,
   },
 
   // Centered at 61.5% of the star's height — measured from the
@@ -136,10 +135,10 @@ export const styles = {
     fontFamily: "'helvetica-light', 'Helvetica Neue', Helvetica, Arial, sans-serif",
     fontWeight: 100,
     // Same fluid scale as introduction — see its comment.
-    fontSize: 'clamp(8.5px, 1.2vw, 14px)',
+    fontSize: 'clamp(9.5px, 1.35vw, 16px)',
     lineHeight: 1.3,
     // Same softened tone as introduction above.
     color: 'var(--soft)',
-    opacity: 0.7,
+    opacity: 0.55,
   },
 };
