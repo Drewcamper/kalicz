@@ -7,10 +7,9 @@
 .category-page {
   /* Menu now sits in normal flow above this (no longer a fixed
      overlay), so it already pushes this down by its own height —
-     this is just the small breathing gap beneath it. Briefly
-     tightened to 3px alongside Menu's own padding, then reverted back
-     to this original value together with it — only section-head's
-     own padding/margin below stays tightened. */
+     this is just the small breathing gap beneath it. A tightened
+     version of this (and of section-head below) was tried and
+     reverted — the original, slightly looser rhythm read better. */
   padding: 7px var(--m) 64px;
 }
 
@@ -19,13 +18,12 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  /* Tightened on feedback (was 7px 0 6px) — equal top/bottom padding,
-     and a smaller margin-bottom below (see margin-bottom) — kept as
-     is even after Menu/category-page's own padding above were
-     reverted back to their original looser value. */
-  padding: 3px 0 3px;
+  /* A tightened version of this padding/margin-bottom was tried on
+     feedback and then reverted back to this original value — see
+     category-page's comment above. */
+  padding: 7px 0 6px;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 10px;
+  margin-bottom: 24px;
 }
 
 .section-head-title {

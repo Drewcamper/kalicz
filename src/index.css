@@ -35,15 +35,16 @@
      plus the gap the slideshow itself leaves below before the grid
      (category-page's top padding + section-head's own height and
      margin-bottom + category-slideshow's margin-bottom) — re-measured
-     against the live page (category-page's own top padding reverted
-     back to 7px; section-head's tightened padding/margin stayed as
-     is). The home page's slideshow (no section-head of its own)
-     subtracts this same amount too, purely to match the category
-     pages' image size — otherwise, with no section-head eating into
-     its height, the same photo rendered visibly larger on the home
-     page than on Event / Table / On Set. Re-measure and update if any
-     of those spacings change again. */
-  --slideshow-chrome: 79px;
+     against the live page now that section-head's own padding and
+     margin-bottom are back to their original values too (a tightened
+     version of this whole header was tried and reverted). The home
+     page's slideshow (no section-head of its own) subtracts this same
+     amount too, purely to match the category pages' image size —
+     otherwise, with no section-head eating into its height, the same
+     photo rendered visibly larger on the home page than on Event /
+     Table / On Set. Re-measure and update if any of those spacings
+     change again. */
+  --slideshow-chrome: 100px;
 }
 
 /* Paths fixed to match the files actually shipped under public/fonts
