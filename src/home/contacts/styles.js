@@ -35,13 +35,14 @@ export const styles = {
     height: 'auto',
     userSelect: 'none',
     pointerEvents: 'none',
-    // The source artwork is a flat colour silhouette (varying only in
-    // alpha) — brightness(0) crushes whatever that colour is down to
-    // black while keeping its alpha/antialiasing untouched, invert(1)
-    // flips black to white, and brightness(0.982) settles it exactly
-    // on #fafafa (250/255 ≈ 0.98, nudged to 0.982 so 8-bit rounding
-    // in the filter pipeline lands on 250 rather than 249).
-    filter: 'brightness(0) invert(1) brightness(0.982)',
+    // Same brightness(0)->invert(1) silhouette technique as before, but
+    // settling a touch darker (0.97 -> #f7f7f7 rather than 0.982's
+    // #fafafa) — per feedback the star had faded into the halo/backdrop
+    // blur almost entirely; this plus the tightened, higher-opacity
+    // halo below (was scale(1.12)/opacity:0.1/blur(44px), now a close
+    // contour rather than a wide diffuse glow) makes the star read as
+    // a clearly defined shape again instead of a bare whisper.
+    filter: 'brightness(0) invert(1) brightness(0.97)',
   },
 
   // A larger, heavily blurred copy of the exact same artwork, pinned
@@ -59,13 +60,13 @@ export const styles = {
     height: '100%',
     userSelect: 'none',
     pointerEvents: 'none',
-    transform: 'scale(1.12)',
-    // Dialed down four times now (0.55 -> 0.4 -> 0.28 -> 0.18 ->
-    // this) — the halo was still reading as one blurred mass together
-    // with the page-wide backdrop blur behind it, instead of the
-    // star's own sharp silhouette standing out against that blur.
-    opacity: 0.1,
-    filter: 'brightness(0) invert(1) brightness(0.982) blur(44px)',
+    // Pulled in tight against the star's own edge (was scale(1.12)) so
+    // this reads as a crisp contour line rather than a wide ambient
+    // glow, with a much shorter blur radius (was blur(44px)) and
+    // higher opacity (was 0.1) to match — see starImg's comment above.
+    transform: 'scale(1.015)',
+    opacity: 0.25,
+    filter: 'brightness(0) invert(1) brightness(0.97) blur(6px)',
   },
 
   // Positioning context for the two text blocks below. Padding here
@@ -83,62 +84,52 @@ export const styles = {
     inset: 0,
   },
 
-  // Pinned at a fixed height (measured against the star's own
-  // artwork) rather than centered as a group with the contact block,
-  // so repositioning the contact block below never moves this.
+  // Redesigned per the Swiss/"classic" direction: one short line
+  // instead of two, set full-width (left/right:0) since it's now well
+  // short of wrapping at any supported width — no side inset needed to
+  // keep it off the star's narrower lower body. Sits in the star's
+  // wide upper band (measured safe at 49% against the source artwork's
+  // own silhouette, same way refers below was verified).
   introduction: {
     position: 'absolute',
-    // Moved down from the previous 39.8%.
-    top: '45%',
-    left: '16%',
-    right: '16%',
+    top: '49%',
+    left: 0,
+    right: 0,
     margin: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    // Small explicit gap between the two sentence lines — same fluid
-    // scale as refers' inter-line gap below, instead of relying on
-    // lineHeight wrap spacing.
-    gap: 'clamp(2px, 0.3vw, 4px)',
     textAlign: 'center',
     fontFamily: "'helvetica-light', 'Helvetica Neue', Helvetica, Arial, sans-serif",
-    fontWeight: 100,
-    // Fluid, tied to the same 89.96vw the star itself scales with.
-    // Sized up a notch (was clamp(8.5px, 1.2vw, 14px)) per feedback —
-    // bigger reads more deliberate than small-and-faint, now that
-    // opacity is doing the "delicate" work below.
-    fontSize: 'clamp(9.5px, 1.35vw, 16px)',
-    lineHeight: 1.25,
-    // --soft, plus a mild opacity cut — brought back up from 0.55
-    // (that read as too faint/hard to make out) while still shy of
-    // fully opaque.
-    color: 'var(--soft)',
-    opacity: 0.85,
+    // Was fontWeight: 100 / color: var(--soft) — at this small a size
+    // a hairline weight barely covers enough pixels to read as dark
+    // regardless of color, which is what made the text look faint even
+    // after earlier opacity passes. Heavier weight + var(--ink) is what
+    // actually reads as "blacker".
+    fontWeight: 400,
+    fontSize: 'clamp(7.5px, 1.05vw, 11px)',
+    color: 'var(--ink)',
+    opacity: 0.92,
   },
 
-  // Centered at 61.5% of the star's height — measured from the
-  // reference comp so the phone number (the middle line) lines up
-  // with the marked guide — independent of the introduction block.
+  // Verified against the star artwork's actual alpha mask (not just
+  // eyeballed) to stay inside its solid body at every corner of the
+  // rendered text box — left/right:20% is the safe inset at this
+  // height, not the old 16%, and there's no translateY/vertical
+  // centering trick: `top` is this block's own top edge.
   refers: {
     position: 'absolute',
-    top: '61.5%',
-    left: '16%',
-    right: '16%',
-    transform: 'translateY(-50%)',
+    top: '60%',
+    left: '20%',
+    right: '20%',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    // Fluid like introduction's fontSize below, so the gap between the
-    // three contact lines shrinks together with the text on phones.
-    gap: 'clamp(2px, 0.3vw, 3px)',
+    gap: 'clamp(3px, 0.5vw, 6px)',
     textAlign: 'center',
     fontFamily: "'helvetica-light', 'Helvetica Neue', Helvetica, Arial, sans-serif",
-    fontWeight: 100,
-    // Same fluid scale as introduction — see its comment.
-    fontSize: 'clamp(9.5px, 1.35vw, 16px)',
-    lineHeight: 1.3,
-    // Same softened tone as introduction above.
-    color: 'var(--soft)',
-    opacity: 0.85,
+    // Was fontWeight: 100 / color: var(--soft) — see introduction above.
+    fontWeight: 500,
+    fontSize: 'clamp(6.5px, 0.9vw, 9.5px)',
+    letterSpacing: '0.03em',
+    color: 'var(--ink)',
+    opacity: 1,
   },
 };
