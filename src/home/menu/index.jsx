@@ -17,7 +17,7 @@ export const Menu = ({ onContactClick }) => {
   // Kalicz" -> slideshow) / "Selected Works" split on desktop; on
   // phone both collapse onto "/", so the separate link is only
   // shown on desktop.
-  const navCategories = CATEGORIES.filter(c => c.key !== 'index');
+  const navCategories = CATEGORIES.filter(c => c.key !== 'selected-works');
 
   return (
     <div className='container'>
