@@ -5,11 +5,14 @@
   flex-wrap: wrap;
   gap: 10px 26px;
   padding: 7px var(--m, 20px);
-  /* Sits in normal document flow at the top of the page (not fixed),
-     so it scrolls away with the rest of the content instead of
-     staying pinned on scrollable pages (Index / Event / Table /
-     On Set). */
-  position: relative;
+  /* Stays pinned to the top of the viewport on scrollable pages
+     (Selected Works / Event / Table / On Set) instead of scrolling
+     away with the rest of the content. `sticky` (not `fixed`) so it
+     still occupies its normal space in the document — every height
+     calc elsewhere that subtracts --nav-h for "the rest of the
+     viewport" stays correct without extra compensation. */
+  position: sticky;
+  top: 0;
   background: var(--paper, #fff);
   border-bottom: 1px solid var(--line, #e4e3dc);
   z-index: 40;
