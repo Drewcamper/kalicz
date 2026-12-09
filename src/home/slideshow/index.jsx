@@ -152,6 +152,7 @@ export const Slideshow = ({
   return (
     <div
       ref={containerRef}
+      className='slideshow-root'
       style={{
         ...styles.container,
         ...(embedded ? styles.embeddedContainer : {}),
