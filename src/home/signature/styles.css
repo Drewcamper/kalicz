@@ -36,7 +36,7 @@
    background, border or box — inheriting .signature's own
    font-family/size so it reads as the same signature mark, just a
    third, fainter word in it. Tracked out a bit more than the rest of
-   the bar (0.14em vs. the bar's own 0.02em) — a small all-caps word
+   the bar (0.14em vs. the bar's own 0.02em) — a small lowercase word
    on its own reads better with some extra air between the letters. */
 .signature-index {
   position: absolute;
@@ -49,7 +49,7 @@
   background: none;
   font: inherit;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
+  text-transform: lowercase;
   color: var(--soft, #969690);
   opacity: 0.6;
   cursor: pointer;

@@ -77,7 +77,7 @@ export const Signature = () => {
           actually a grid below the slideshow to jump to. */}
       {showIndexLink && (
         <button type='button' className='signature-index' onClick={scrollToGrid}>
-          Index
+          index
         </button>
       )}
 
