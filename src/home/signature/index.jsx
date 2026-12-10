@@ -48,8 +48,25 @@ const formatter = new Intl.DateTimeFormat('en-GB', {
 
 const getLocalTime = () => formatter.format(new Date());
 
+// A per-photo "REF" code in the bottom-left corner, mirroring the
+// clock on the right — purely decorative (it has no bearing on the
+// actual photo: not real EXIF, not a camera setting), but genuinely
+// per-image rather than a static label: derived from the image's own
+// id, so it changes as the visitor pages through a slideshow and is
+// stable for a given photo across visits/reloads. A simple string
+// hash (not cryptographic — doesn't need to be) folded down to 6 hex
+// characters, same shape as a device serial or a git short-hash.
+const refCodeFor = image => {
+  const key = image?.id || image?.name || image?.url || '';
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return hash.toString(16).toUpperCase().padStart(6, '0').slice(-6);
+};
+
 export const Signature = () => {
-  const { phoneView } = useImageContext();
+  const { phoneView, currentSlideshowImage } = useImageContext();
   const routerLocation = useLocation();
   const [time, setTime] = useState(getLocalTime);
 
@@ -70,6 +87,17 @@ export const Signature = () => {
 
   return (
     <div className='signature'>
+      {/* Only present wherever a Slideshow is actually mounted (home,
+          or a category page) — `margin-right: auto` on it (see
+          styles.css) is what pushes it to the opposite end of the bar
+          from the ig handle/clock, without disturbing their layout on
+          pages that have no slideshow at all (Admin). */}
+      {currentSlideshowImage && (
+        <span className='signature-meta' title='Per-photo reference code'>
+          REF {refCodeFor(currentSlideshowImage)}
+        </span>
+      )}
+
       {/* Faint, centered — same type as the ig handle/clock either
           side of it, just upper-cased — so it reads as part of this
           one signature mark rather than a separate UI control. Only

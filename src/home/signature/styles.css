@@ -20,6 +20,18 @@
   letter-spacing: 0.02em;
 }
 
+.signature-meta {
+  /* Pushes every other child (the index link, the ig handle + clock)
+     to the right, so this sits at the opposite end of the bar from
+     them — without this, `.signature`'s own flex-end would pack it
+     against the rest instead of pinning it to the left. */
+  margin-right: auto;
+  color: var(--soft, #969690);
+  font-variant-numeric: tabular-nums;
+  cursor: default;
+  user-select: none;
+}
+
 .signature-ig {
   color: var(--soft, #969690);
   text-decoration: none;
