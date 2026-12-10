@@ -1,6 +1,12 @@
 .container {
   display: flex;
   align-items: baseline;
+  /* Every nav item (the wordmark included) is now a direct flex child
+     of this row, spread evenly across the full bar — was: wordmark
+     pinned far left, every link grouped into a `.links` box pinned far
+     right, leaving a big empty gap in the middle. `gap` below is now
+     just the minimum spacing if the bar is ever wide enough that
+     space-between isn't doing any work. */
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 26px;
@@ -20,13 +26,6 @@
   background: var(--paper, #fff);
   border-bottom: 1px solid var(--line, #e4e3dc);
   z-index: 40;
-}
-
-.links {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 26px;
 }
 
 .word {
@@ -60,8 +59,7 @@
 }
 
 @media (max-width: 450px) {
-  .container,
-  .links {
+  .container {
     gap: 8px 18px;
   }
 }

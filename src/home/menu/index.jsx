@@ -19,34 +19,38 @@ export const Menu = ({ onContactClick }) => {
   // shown on desktop.
   const navCategories = CATEGORIES.filter(c => c.key !== 'selected-works');
 
+  // Every item (wordmark included) is a direct child of .container now,
+  // spread evenly across the full bar with justify-content:space-between
+  // — "Selected Works"/"Information" no longer cluster together at the
+  // right edge with the wordmark isolated on the left. Shortened to
+  // "Selected"/"Info" so the now-wider gaps between items don't read as
+  // uneven label lengths.
   return (
     <div className='container'>
       <Link to='/' className='word' onClick={scrollToTop}>
         Mate Kalicz
       </Link>
 
-      <div className='links'>
-        {!phoneView && (
-          <NavLink
-            to='/selected-works'
-            className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
-            Selected Works
-          </NavLink>
-        )}
+      {!phoneView && (
+        <NavLink
+          to='/selected-works'
+          className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
+          Selected
+        </NavLink>
+      )}
 
-        {navCategories.map(({ key, label, path }) => (
-          <NavLink
-            key={key}
-            to={path}
-            className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
-            {label}
-          </NavLink>
-        ))}
+      {navCategories.map(({ key, label, path }) => (
+        <NavLink
+          key={key}
+          to={path}
+          className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
+          {label}
+        </NavLink>
+      ))}
 
-        <a onClick={onContactClick} className='link info-link'>
-          Information
-        </a>
-      </div>
+      <a onClick={onContactClick} className='link info-link'>
+        Info
+      </a>
     </div>
   );
 };
