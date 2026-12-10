@@ -19,38 +19,39 @@ export const Menu = ({ onContactClick }) => {
   // shown on desktop.
   const navCategories = CATEGORIES.filter(c => c.key !== 'selected-works');
 
-  // Every item (wordmark included) is a direct child of .container now,
-  // spread evenly across the full bar with justify-content:space-between
-  // — "Selected Works"/"Information" no longer cluster together at the
-  // right edge with the wordmark isolated on the left. Shortened to
-  // "Selected"/"Info" so the now-wider gaps between items don't read as
-  // uneven label lengths.
+  // A full edge-to-edge even spread (every item, wordmark included, as
+  // a direct flex child of .container) was tried and reverted — back
+  // to the original grouping: wordmark pinned left, every nav link
+  // grouped together in its own `.links` box pinned right. The
+  // shortened labels ("Selected"/"Info") stayed.
   return (
     <div className='container'>
       <Link to='/' className='word' onClick={scrollToTop}>
         Mate Kalicz
       </Link>
 
-      {!phoneView && (
-        <NavLink
-          to='/selected-works'
-          className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
-          Selected
-        </NavLink>
-      )}
+      <div className='links'>
+        {!phoneView && (
+          <NavLink
+            to='/selected-works'
+            className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
+            Selected
+          </NavLink>
+        )}
 
-      {navCategories.map(({ key, label, path }) => (
-        <NavLink
-          key={key}
-          to={path}
-          className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
-          {label}
-        </NavLink>
-      ))}
+        {navCategories.map(({ key, label, path }) => (
+          <NavLink
+            key={key}
+            to={path}
+            className={({ isActive }) => `link${isActive ? ' active' : ''}`}>
+            {label}
+          </NavLink>
+        ))}
 
-      <a onClick={onContactClick} className='link info-link'>
-        Info
-      </a>
+        <a onClick={onContactClick} className='link info-link'>
+          Info
+        </a>
+      </div>
     </div>
   );
 };
