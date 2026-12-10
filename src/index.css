@@ -30,21 +30,25 @@
      menu/styles.css) — re-measured against the live page at 30px. */
   --nav-h: 30px;
 
-  /* Combined height of everything a category page (Event / Table /
-     On Set) stacks between the Menu bar and its embedded slideshow,
-     plus the gap the slideshow itself leaves below before the grid
-     (category-page's top padding + section-head's own height and
-     margin-bottom + category-slideshow's margin-bottom) — re-measured
-     against the live page now that section-head's own padding and
-     margin-bottom are back to their original values too (a tightened
-     version of this whole header was tried and reverted). The home
-     page's slideshow (no section-head of its own) subtracts this same
-     amount too, purely to match the category pages' image size —
-     otherwise, with no section-head eating into its height, the same
-     photo rendered visibly larger on the home page than on Event /
-     Table / On Set. Re-measure and update if any of those spacings
-     change again. */
-  --slideshow-chrome: 100px;
+  /* Split in two because the home page's slideshow needs to match a
+     category page's (Event / Table / On Set) embedded one in both
+     size AND position, not just size:
+     --slideshow-chrome-top is category-page's top padding +
+     section-head's own height and margin-bottom — the space BEFORE
+     the slideshow starts. --slideshow-chrome-bottom is
+     category-slideshow's own margin-bottom — the space AFTER it, left
+     before the grid. Category pages subtract the sum of both from the
+     slideshow's height (unchanged from before). The home page (no
+     section-head of its own) also subtracts the sum from its height,
+     so the photo is the same size — but additionally pushes the whole
+     box down by -top alone, so it starts at the same Y position as a
+     category page's slideshow too; without that, matching only the
+     size still left it sitting visibly higher up (nothing above it
+     pushing it down the way a section-head does on the other pages).
+     Both re-measured against the live page; update if the header
+     spacing changes again. */
+  --slideshow-chrome-top: 60px;
+  --slideshow-chrome-bottom: 40px;
 }
 
 /* Paths fixed to match the files actually shipped under public/fonts
