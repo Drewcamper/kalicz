@@ -155,7 +155,7 @@ export const Slideshow = ({
       className='slideshow-root'
       style={{
         ...styles.container,
-        ...(embedded ? styles.embeddedContainer : {}),
+        ...(embedded ? styles.embeddedContainer : styles.homeContainer),
       }}
       onMouseMove={handleMouseMove}
       onClick={handleClick}>
