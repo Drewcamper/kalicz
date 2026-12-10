@@ -39,6 +39,13 @@ export const ImageProvider = ({ children }) => {
   const [loaderImages, setLoaderImages] = useState([]);
   const [originalImages, setOriginalImages] = useState([]);
   const [phoneView, setPhoneView] = useState(false);
+  // Whichever image is currently on screen in *a* Slideshow (the
+  // site-wide one at "/", or the one embedded in a category page) —
+  // set by Slideshow itself as the visitor pages through, read by
+  // Signature to show a per-photo "REF" code in the bottom-left
+  // corner. Only one Slideshow is ever mounted at a time, so a single
+  // flat slot (rather than something keyed per-category) is enough.
+  const [currentSlideshowImage, setCurrentSlideshowImage] = useState(null);
 
   // Fetch all loader images as a batch on mount
   // (frontend will handle any order via lookup system)
@@ -193,6 +200,8 @@ export const ImageProvider = ({ children }) => {
         refreshOriginalImages,
         phoneView,
         setPhoneView,
+        currentSlideshowImage,
+        setCurrentSlideshowImage,
       }}>
       {children}
     </ImageContext.Provider>

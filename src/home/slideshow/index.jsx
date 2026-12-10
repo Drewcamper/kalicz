@@ -20,6 +20,7 @@ export const Slideshow = ({
   const context = useImageContext();
   const images = imagesProp || context.images;
   const getOriginalForOrder = getOriginalForOrderProp || context.getOriginalForOrder;
+  const { setCurrentSlideshowImage } = context;
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cursorStyle, setCursorStyle] = useState('');
@@ -39,6 +40,16 @@ export const Slideshow = ({
     onIndexChange?.(currentIndex, images.length);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentIndex, images.length]);
+
+  // Share the on-screen image with Signature (see context) so it can
+  // show a per-photo "REF" code in the bottom-left corner — cleared on
+  // unmount so it doesn't linger once the visitor leaves a page that
+  // has a slideshow at all (Admin, or phone's grid-only pages).
+  useEffect(() => {
+    setCurrentSlideshowImage?.(images[currentIndex] || null);
+    return () => setCurrentSlideshowImage?.(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, images]);
 
   const handleOriginalLoad = useCallback(idx => {
     if (!readyIndicesRef.current.has(idx)) {
