@@ -2,7 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- PNG first: Google Search's favicon crawler doesn't support SVG
+         (only BMP/GIF/ICO/PNG/JPEG/PPM/TIFF), which is why the old
+         SVG-only favicon never showed up in search results — Google
+         fell back to its generic globe icon instead. Browsers that do
+         support SVG favicons generally prefer a later, more specific
+         <link> over an earlier one, so listing it second still gets
+         the crisp vector version in a normal browser tab. -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/header.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
