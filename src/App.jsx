@@ -1,6 +1,12 @@
 import './App.css';
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
-import { useState } from 'react';
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  Navigate,
+  useLocation,
+} from 'react-router-dom';
+import { useState, useEffect } from 'react';
 
 import { Admin } from './admin/Admin';
 import IndexPage from './home/index/IndexPage';
@@ -12,6 +18,24 @@ import { Signature } from './home/signature';
 
 import { ImageProvider, useImageContext } from './context';
 
+// React Router never scrolls for you on navigation — it only swaps
+// which route's element is mounted, and the browser leaves the
+// scroll position exactly where it was. Clicking from Table (say,
+// scrolled down into its grid) to Event landed on Event's page still
+// scrolled just as far down, instead of at its own top. This has no
+// visible markup of its own (renders nothing) — it exists purely for
+// the effect below, reset to the top of the document on every route
+// change.
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
 const AppContent = () => {
   const [showContact, setShowContact] = useState(false);
   const { phoneView } = useImageContext();
@@ -22,6 +46,8 @@ const AppContent = () => {
 
   return (
     <>
+      <ScrollToTop />
+
       <div className={`app-backdrop${showContact ? ' app-backdrop--blurred' : ''}`}>
         <Menu onContactClick={handleContactClick} />
 
